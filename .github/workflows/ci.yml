@@ -1,5 +1,7 @@
 name: CI
 on:
+  push:
+    branches: [fix/global-auth-signup]
   pull_request:
     branches: [main]
   workflow_dispatch:
