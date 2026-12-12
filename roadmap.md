@@ -17,9 +17,9 @@
 - [ ] Verify preview checkout before any live activation (waiting for payment setup and products).
 
 # Android and iPhone conversion
-- [ ] Create a separate native shell loading the existing published HTTPS website, preserving the web app and branding.
-- [ ] Generate Android and iOS native projects with branded icons and safe defaults.
-- [ ] Verify shell configuration and web phone layouts; document native sign-in, device testing, signing, and store-release requirements.
+- [x] Create separate bridge-free native shells loading the existing published HTTPS website, preserving the web app and branding.
+- [x] Generate Android and iOS source projects with existing branded icons, navigation restrictions, loading and Retry states.
+- [x] Validate XML/plist/icon configuration and document native sign-in, device testing, signing, and store-release requirements; native compilation and behavior remain unverified.
 - [ ] Generate signed installable Android/iPhone releases (requires Android SDK/JDK and macOS/Xcode plus signing accounts).
 
 # World-Class CS Curriculum

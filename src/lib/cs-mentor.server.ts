@@ -20,7 +20,7 @@ export async function handleCSMentor(request:Request) {
   const {supabaseAdmin}=await import("@/integrations/supabase/client.server");
   const {data:state}=await supabaseAdmin.from("mentor_gateway_state").select("paused,reason,status").eq("id",true).maybeSingle();if(state?.paused)return failure(state.reason??"The mentor is paused until AI access is restored.",state.status??503);
   const history:UIMessage[]=rows.map(r=>r.message as unknown as UIMessage);if(!rows.some(r=>r.sdk_id===last.id)){
-    const {error:saveError}=await db.from("mentor_messages").insert({thread_id:threadId,sdk_id:last.id,message:last as unknown as Json});if(saveError)return failure("Your question could not be saved. Please retry.",503);history.push(last);
+    const {error:saveError}=await db.from("mentor_messages").insert({thread_id:threadId,sdk_id:last.id,message:last as unknown as NonNullable<Json>});if(saveError)return failure("Your question could not be saved. Please retry.",503);history.push(last);
   }
   const topic=thread.topic_id?findTopic(thread.topic_id):undefined;const content=topic?topic.levelId===3?dsaLessons[topic.title]:capsuleFor(topic.title,topic.module,topic.levelId):undefined;
   const input:ResponsesInputItem[]=history.filter(m=>m.role==="user"||m.role==="assistant").map(m=>({role:m.role as "user"|"assistant",content:m.parts.filter(p=>p.type==="text").map(p=>p.text).join("\n")}));
@@ -38,7 +38,7 @@ export async function handleCSMentor(request:Request) {
       if(!answer.trim())throw new Error("The mentor did not return an answer. Please try a fresh question.");
       if(reasoningStarted)writer.write({type:"reasoning-end",id:"reasoning"});writer.write({type:"text-end",id:"answer"});
       const message:UIMessage={id,role:"assistant",parts:[{type:"text",text:answer}]};
-      const {error:saveError}=await db.from("mentor_messages").insert({thread_id:threadId,sdk_id:id,message:message as unknown as Json});if(saveError)throw new Error("The reply arrived but could not be saved. Keep a copy before leaving.");
+      const {error:saveError}=await db.from("mentor_messages").insert({thread_id:threadId,sdk_id:id,message:message as unknown as NonNullable<Json>});if(saveError)throw new Error("The reply arrived but could not be saved. Keep a copy before leaving.");
       const {error:updateError}=await db.from("mentor_threads").update({title:text.slice(0,70),updated_at:new Date().toISOString()}).eq("id",threadId).eq("user_id",auth.user.id);if(updateError)throw new Error("The reply was saved, but the conversation title could not update.");
       writer.write({type:"finish",finishReason:"stop"});
       }catch(err){await pauseIfDenied(err);throw err;}

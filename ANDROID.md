@@ -2,6 +2,11 @@
 
 ## What is ready
 
+**Update:** Separate Android and iPhone source projects now exist under `native/`.
+See `native/README.md` for build instructions and remaining native verification.
+No compiled APK, AAB, or IPA has been generated. The earlier preparation notes
+below describe the web preparation and platform acceptance requirements.
+
 The existing TanStack Start website, routes, language preferences, original mentor images, and frontend learning demos are preserved. The site has a scalable viewport, display name, branded icons and manifest, touch-sized controls, safe-area spacing, scrollable dialogs, and portrait/landscape layouts. Browser zoom remains available. No native project, APK, offline cache, new dependency, authentication, or publishing change was added.
 
 The website is hosted/SSR, not a standalone folder to copy from a web build into an APK. The smallest conversion is a native Android WebView shell loading the existing HTTPS website:
