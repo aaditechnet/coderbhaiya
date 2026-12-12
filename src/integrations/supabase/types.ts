@@ -21,6 +21,7 @@ export type Database = {
           kind: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string
           item_id: string
@@ -43,6 +44,7 @@ export type Database = {
           status: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: boolean
           paused?: boolean
@@ -63,21 +65,22 @@ export type Database = {
         Row: {
           created_at: string
           id: string
-          message: Json
+          message: NonNullable<Json>
           sdk_id: string
           thread_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
-          message: Json
+          message: NonNullable<Json>
           sdk_id: string
           thread_id: string
         }
         Update: {
           created_at?: string
           id?: string
-          message?: Json
+          message?: NonNullable<Json>
           sdk_id?: string
           thread_id?: string
         }
@@ -100,6 +103,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -124,6 +128,7 @@ export type Database = {
           display_name: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_pose?: string
           display_name?: string
@@ -141,6 +146,7 @@ export type Database = {
           id: number
           message: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: number
           message?: string | null
