@@ -1,8 +1,6 @@
-import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Languages, Menu } from "lucide-react";
 import { BrandMark } from "./brand-mark";
-import { ComingSoon } from "./coming-soon";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -27,7 +25,6 @@ export function SiteHeader() {
   const { language, setLanguage, text } = useLanguage();
   const { step } = useMentorGuide();
   const { user } = useStudent();
-  const [placeholder, setPlaceholder] = useState("");
 
   const LanguageSelect = ({ mobile = false }: { mobile?: boolean }) => (
     <Select value={language} onValueChange={(value) => setLanguage(value as LanguageCode)}>
@@ -53,8 +50,8 @@ export function SiteHeader() {
           <div className="ml-auto hidden shrink-0 items-center gap-2 md:flex">
             <LanguageSelect />
             <Button asChild variant="outline"><Link to="/auth">{user ? "Student account" : "Student sign in"}</Link></Button>
-            <Button variant="ghost" className={step === 1 ? "ring-2 ring-primary ring-offset-2 ring-offset-background" : ""} onClick={() => setPlaceholder("Sign In")}>{text.signIn}</Button>
-            <Button className={step === 1 ? "ring-2 ring-primary ring-offset-2 ring-offset-background" : ""} onClick={() => setPlaceholder("Sign Up")}>{text.signUp}</Button>
+            <Button asChild variant="ghost" className={step === 1 ? "ring-2 ring-primary ring-offset-2 ring-offset-background" : ""}><Link to="/auth">{text.signIn}</Link></Button>
+            <Button asChild className={step === 1 ? "ring-2 ring-primary ring-offset-2 ring-offset-background" : ""}><Link to="/auth" hash="signup">{text.signUp}</Link></Button>
           </div>
           <div className="ml-auto md:ml-0 2xl:hidden">
             <Sheet>
@@ -67,14 +64,13 @@ export function SiteHeader() {
                   {nav.map((item) => <SheetClose asChild key={item.key}><Link to={item.to} className="rounded-md px-3 py-3 text-base font-medium text-muted-foreground hover:bg-accent hover:text-foreground">{text[item.key]}</Link></SheetClose>)}
                 </nav>
                 <div className="mt-6 border-t border-border pt-6"><LanguageSelect mobile /></div>
-                <div className={`mt-4 grid grid-cols-2 gap-2 ${step === 1 ? "rounded-md ring-2 ring-primary ring-offset-2 ring-offset-background" : ""}`}><Button variant="outline" onClick={() => setPlaceholder("Sign In")}>{text.signIn}</Button><Button onClick={() => setPlaceholder("Sign Up")}>{text.signUp}</Button></div>
+                <div className={`mt-4 grid grid-cols-2 gap-2 ${step === 1 ? "rounded-md ring-2 ring-primary ring-offset-2 ring-offset-background" : ""}`}><SheetClose asChild><Button asChild variant="outline"><Link to="/auth">{text.signIn}</Link></Button></SheetClose><SheetClose asChild><Button asChild><Link to="/auth" hash="signup">{text.signUp}</Link></Button></SheetClose></div>
               </SheetContent>
             </Sheet>
           </div>
         </div>
       </header>
-      {step === 1 && <div className="border-b border-primary/30 bg-card px-5 py-3 md:hidden"><div className="mx-auto flex max-w-7xl gap-3"><Button variant="outline" className="ring-2 ring-primary" onClick={() => setPlaceholder("Sign In")}>{text.signIn}</Button><Button className="ring-2 ring-primary" onClick={() => setPlaceholder("Sign Up")}>{text.signUp}</Button></div></div>}
-      <ComingSoon open={Boolean(placeholder)} title={placeholder} onClose={() => setPlaceholder("")} />
+      
     </>
   );
 }
